@@ -1,0 +1,10 @@
+.er-pulse .r-head{flex-wrap:wrap}
+.er-pulse .er-quick-clear{margin:0;display:flex;gap:6px;align-items:center}
+.er-pulse .er-quick-clear .button-link{font-size:12px;font-weight:600;line-height:24px;min-height:24px;padding:0 3px;text-decoration:none}
+.er-pulse .er-quick-clear .button-link:hover{text-decoration:underline}
+.er-pulse .er-quick-clear label{font-size:12px}
+.er-pulse .redis .er-since{font-size:12px;margin:0;padding:0 14px 10px;color:#50637d}
+.er-clear-notice{position:fixed;z-index:1000000;top:55px;inset-inline-end:16px;box-sizing:border-box;max-width:min(375px,calc(100vw - 32px));background:#163649;color:white;border-inline-start:4px solid #51d3a3;padding:12px 16px;font:500 14px/1.5 system-ui,sans-serif;box-shadow:0 5px 20px #0002;border-radius:4px;pointer-events:none}
+.er-clear-notice.is-error{border-color:#ff8774}
+.er-clear-notice[hidden],.er-since[hidden]{display:none!important}
+#wpadminbar #wp-admin-bar-edge-relay-local-clear a[aria-busy],#wpadminbar #wp-admin-bar-edge-relay-objects-clear a[aria-busy]{cursor:progress;opacity:.65}

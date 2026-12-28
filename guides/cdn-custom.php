@@ -1,0 +1,126 @@
+<?php
+namespace EdgeRelay\Suite;
+defined('ABSPATH') || exit;
+
+return [
+    'delivery-hostname' => [
+        __('Delivery hostname', 'thinkio-labs-edge-relay-cdn'),
+        __('A hostname tells the browser which server to ask for a file. Before directing visitors there, check that the service has a copy of the same file or can fetch it from this WordPress site. Use your provider’s public hostname, HTTPS certificate and origin mapping. Ask the provider for the actual delivery address for this service.', 'thinkio-labs-edge-relay-cdn'),
+        __('Take the part after the site name in the address of a public photo, such as /wp-content/uploads/shop.jpg. Try that same path on your CDN.', 'thinkio-labs-edge-relay-cdn'),
+        __('Look for the actual shop photo. A sign-in screen, missing-file message or photo from your production site points to a problem with the CDN setup.', 'thinkio-labs-edge-relay-cdn'),
+        [__('Asset hostname settings', 'thinkio-labs-edge-relay-cdn')], '', '', true, '',
+    ],
+    'asset-rules' => [
+        __('Asset rules', 'thinkio-labs-edge-relay-cdn'),
+        __('Choose which files can move to your CDN and which pages should keep their original links. Excluding a page affects everything linked on that page. Excluding a file affects that file wherever it appears.', 'thinkio-labs-edge-relay-cdn'),
+        __('To keep a booking form on your own server, you might exclude the /booking/ page. To keep one photo local everywhere, use its filename under asset exclusions.', 'thinkio-labs-edge-relay-cdn'),
+        __('Test a booking page and an ordinary article. Their images can use different hosts even when both pages are on the same site.', 'thinkio-labs-edge-relay-cdn'),
+        [], '', '', true, '',
+    ],
+    'rewrite-options' => [
+        __('Rewrite options', 'thinkio-labs-edge-relay-cdn'),
+        __('Rewriting means changing the address printed in a page so the browser asks the CDN for a file. These switches let you keep particular kinds of addresses on your own site.', 'thinkio-labs-edge-relay-cdn'),
+        __('Try the same stylesheet with and without ?ver=2 at the end. Use the preview to see what the query-string switch does.', 'thinkio-labs-edge-relay-cdn'),
+        __('Check which hostname the preview selects, then try the link from a freshly generated public page.', 'thinkio-labs-edge-relay-cdn'),
+        [], '', '', true, '',
+    ],
+    'test-delivery-settings' => [
+        __('Test delivery settings', 'thinkio-labs-edge-relay-cdn'),
+        __('Preview which address a visitor would receive for one file on one page. This helps explain why an image on the homepage uses the CDN but one on the checkout page does not.', 'thinkio-labs-edge-relay-cdn'),
+        __('Enter /news/ as the page and /wp-content/uploads/photo.webp as the file. Try again with a page you excluded.', 'thinkio-labs-edge-relay-cdn'),
+        __('Read the hostname in each result. To check whether the CDN can actually deliver that file, open the resulting address.', 'thinkio-labs-edge-relay-cdn'),
+        [__('Example page path', 'thinkio-labs-edge-relay-cdn'), __('Example asset URL', 'thinkio-labs-edge-relay-cdn'), __('Show resulting URL', 'thinkio-labs-edge-relay-cdn')], '', '', true, '',
+    ],
+    'test-hostname' => [
+        __('Test hostname', 'thinkio-labs-edge-relay-cdn'),
+        __('Ask the configured hostname for a WordPress stylesheet. This is a quick way to catch an address or HTTPS problem before sending visitors to that server.', 'thinkio-labs-edge-relay-cdn'),
+        __('Run the check after entering the delivery hostname. Then open a photo from your own uploads at that hostname as a second check.', 'thinkio-labs-edge-relay-cdn'),
+        __('The stylesheet should be readable and the photo should match the one on your site. A missing file can mean the CDN is looking in the wrong place.', 'thinkio-labs-edge-relay-cdn'),
+        [], '', '', true, '',
+    ],
+    'save-settings' => [
+        __('Save settings', 'thinkio-labs-edge-relay-cdn'),
+        __('Save stores your edits for this provider. Activate this CDN selects the profile for site-wide delivery. Use these controls separately when preparing a switch.', 'thinkio-labs-edge-relay-cdn'),
+        __('Save a second provider while the first is active, test its files, then activate the second provider when ready.', 'thinkio-labs-edge-relay-cdn'),
+        __('Check the active name on CDN Overview. Changes to the already-active profile can affect the next freshly generated page as soon as you save.', 'thinkio-labs-edge-relay-cdn'),
+        [__('Activate this CDN', 'thinkio-labs-edge-relay-cdn'), __('Provider summary', 'thinkio-labs-edge-relay-cdn')], '', '', true, '',
+    ],
+    'test-this-cdn-on-a-page' => [
+        __('Test this CDN on a page', 'thinkio-labs-edge-relay-cdn'),
+        __('This Pro check takes files from a public page and compares what your site and CDN return. Use it when a page looks different after enabling delivery.', 'thinkio-labs-edge-relay-cdn'),
+        __('Choose a page with a video that will not seek or a font that looks wrong. Read the results for that file, including partial video requests or font access where shown.', 'thinkio-labs-edge-relay-cdn'),
+        __('Open the reported file. A missing file, unexpected file type or different content helps you narrow the problem to that URL.', 'thinkio-labs-edge-relay-cdn'),
+        [__('Check delivery', 'thinkio-labs-edge-relay-cdn'), __('CDN delivery test', 'thinkio-labs-edge-relay-cdn'), __('Delivery results', 'thinkio-labs-edge-relay-cdn'), __('Page path', 'thinkio-labs-edge-relay-cdn'), __('Asset path', 'thinkio-labs-edge-relay-cdn'), __('Result', 'thinkio-labs-edge-relay-cdn')], '', '', true, '',
+    ],
+    'field-host' => [
+        __('CDN hostname', 'thinkio-labs-edge-relay-cdn'),
+        __('Enter the delivery address from your provider, without https:// or a folder path. This becomes the first part of eligible image, script and stylesheet links.', 'thinkio-labs-edge-relay-cdn'),
+        /* translators: %s is an example delivery hostname for the selected CDN. */
+        __('A delivery hostname looks like %s. Enter the one assigned to your account and try opening a public photo at that address.', 'thinkio-labs-edge-relay-cdn'),
+        __('After saving and activating delivery, open a fresh public page and follow an eligible image link. Check both the hostname and the picture.', 'thinkio-labs-edge-relay-cdn'),
+        [], '', 'er-host', false, '',
+    ],
+    'field-extensions' => [
+        __('File extensions', 'thinkio-labs-edge-relay-cdn'),
+        __('Enter the file endings you want to deliver through this CDN. An extension is the part after the final dot in a filename. Separate entries with commas, spaces or new lines.', 'thinkio-labs-edge-relay-cdn'),
+        __('Enter jpg, webp, css to include those photos and stylesheets. Add mp4 if the CDN also serves your videos.', 'thinkio-labs-edge-relay-cdn'),
+        __('Preview an eligible image and an MP4. Only listed endings qualify, and the other page and file rules still apply.', 'thinkio-labs-edge-relay-cdn'),
+        [], '', 'er-extensions', false, '',
+    ],
+    'field-dirs' => [
+        __('Include directories', 'thinkio-labs-edge-relay-cdn'),
+        __('Use this list to limit delivery to particular folders. Enter one path per line, starting with a slash. Files inside subfolders qualify too. An empty list allows any folder.', 'thinkio-labs-edge-relay-cdn'),
+        __('Enter /wp-content/uploads/ to include uploaded photos. Leave out /wp-includes/ if you want WordPress files there to keep their current links.', 'thinkio-labs-edge-relay-cdn'),
+        __('Preview one file inside uploads and one outside it. The folder rule should let only the first one through.', 'thinkio-labs-edge-relay-cdn'),
+        [], '', 'er-dirs', false, '',
+    ],
+    'field-exclude' => [
+        __('Exclude asset URL fragments', 'thinkio-labs-edge-relay-cdn'),
+        __('Keep particular files on their original server even when other files use the CDN. Put a distinctive part of each file address on its own line.', 'thinkio-labs-edge-relay-cdn'),
+        __('Enter /intro-video.mp4 to keep that video local wherever it appears. Other videos can still qualify.', 'thinkio-labs-edge-relay-cdn'),
+        __('Open a page with the video and a photo. Follow their file links to see which server supplies each.', 'thinkio-labs-edge-relay-cdn'),
+        [], '', 'er-exclude', false, '',
+    ],
+    'field-pages' => [
+        __('Exclude pages', 'thinkio-labs-edge-relay-cdn'),
+        __('Enter one piece of a page path per line to keep all the file links on matching pages at their original addresses. Use this for a page that relies on local assets.', 'thinkio-labs-edge-relay-cdn'),
+        __('Enter /booking/ to cover both /booking/ and /booking/confirmation/. Another article can still use CDN images.', 'thinkio-labs-edge-relay-cdn'),
+        __('Check an image on each page. If you also need WordPress to generate fresh page content for every visitor, review Page Cache → Exclusions separately.', 'thinkio-labs-edge-relay-cdn'),
+        [], '', 'er-pages', false, '',
+    ],
+    'field-relative' => [
+        __('Rewrite root-relative URLs', 'thinkio-labs-edge-relay-cdn'),
+        __('A link starting with a single slash tells the browser to look on the current site. Enable this to let Edge Relay send those file links to the CDN too.', 'thinkio-labs-edge-relay-cdn'),
+        __('A theme may print /wp-content/uploads/shop.jpg without the site name. Try that path in the preview with this switch on.', 'thinkio-labs-edge-relay-cdn'),
+        __('The resulting link can use the CDN hostname. A link written as ../shop.jpg is a different path format and stays as written.', 'thinkio-labs-edge-relay-cdn'),
+        [], '', 'er-relative', false, '',
+    ],
+    'field-skip_query' => [
+        __('Skip URLs containing a query string', 'thinkio-labs-edge-relay-cdn'),
+        __('A question mark in a file address often introduces a version number. Enable this if the CDN should leave files with those extra details on your site.', 'thinkio-labs-edge-relay-cdn'),
+        __('Preview /theme.css?ver=3 and /theme.css. The first address is common after a theme update.', 'thinkio-labs-edge-relay-cdn'),
+        __('With the switch on, the versioned link keeps its original hostname. With it off, an eligible link can use the CDN and keep ?ver=3.', 'thinkio-labs-edge-relay-cdn'),
+        [], '', 'er-skip_query', false, '',
+    ],
+    'field-skip_login' => [
+        __('Skip signed-in visitors', 'thinkio-labs-edge-relay-cdn'),
+        __('Use this if editors should see files from your site while signed-out visitors use the CDN. It can help when comparing a new theme or image.', 'thinkio-labs-edge-relay-cdn'),
+        __('Open the same article in your admin browser and in a private window where you are signed out.', 'thinkio-labs-edge-relay-cdn'),
+        __('Follow the same image in both windows. A local address for the editor and a CDN address for the visitor can both be correct.', 'thinkio-labs-edge-relay-cdn'),
+        [], '', 'er-skip_login', false, '',
+    ],
+    'field-skip_https' => [
+        __('Skip HTTPS page requests', 'thinkio-labs-edge-relay-cdn'),
+        __('This leaves file links alone on pages opened over HTTPS. On a site where every page uses HTTPS, enabling it can stop ordinary visitors from seeing rewritten links.', 'thinkio-labs-edge-relay-cdn'),
+        __('If your homepage starts with https:// and you want its photos on the CDN, leave this off and test a public photo.', 'thinkio-labs-edge-relay-cdn'),
+        __('Read the hostname on a fresh copy of the homepage after saving. An old cached page can still contain its earlier links.', 'thinkio-labs-edge-relay-cdn'),
+        [], '', 'er-skip_https', false, '',
+    ],
+    'clear-active-selection' => [
+        __('Clear active selection', 'thinkio-labs-edge-relay-cdn'),
+        __('Remove the current choice of CDN while keeping its settings for later. Use the main delivery switch for a short pause if you want to keep the selected name.', 'thinkio-labs-edge-relay-cdn'),
+        __('When retiring a provider, clear its active selection. When moving to a tested replacement, activate the replacement.', 'thinkio-labs-edge-relay-cdn'),
+        __('CDN Overview shows which provider, if any, is active. Check an eligible file on a new page after the change.', 'thinkio-labs-edge-relay-cdn'),
+        [], '', '', false, '',
+    ],
+];

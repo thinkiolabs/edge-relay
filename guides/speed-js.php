@@ -1,0 +1,111 @@
+<?php
+namespace EdgeRelay\Suite;
+defined('ABSPATH') || exit;
+
+return [
+    'javascript-files' => [
+        __('JavaScript files', 'thinkio-labs-edge-relay-cdn'),
+        __('JavaScript is the code that makes a page respond when someone opens a menu, chooses a date or taps a photo. This group changes how your site delivers that code in files. Start with a feature you can test yourself.', 'thinkio-labs-edge-relay-cdn'),
+        __('If you want a lighter photo gallery, open Find files on a page with that gallery and select its script. Take a moment to try the gallery before changing it.', 'thinkio-labs-edge-relay-cdn'),
+        __('Visit the same page signed out afterward. Open the first photo, move to the next one and close it. A smaller download is only useful if those controls still work.', 'thinkio-labs-edge-relay-cdn'),
+        [__('Check buttons and forms after saving', 'thinkio-labs-edge-relay-cdn')], '', '', true, '',
+    ],
+    'field-js_min' => [
+        __('Minify JavaScript files', 'thinkio-labs-edge-relay-cdn'),
+        __('Developers leave notes called comments in JavaScript files. Minification can remove ordinary comments from compatible files so the browser has less text to download.', 'thinkio-labs-edge-relay-cdn'),
+        __('Choose the gallery file under Optimize individual scripts only, enable Minify JavaScript files and save.', 'thinkio-labs-edge-relay-cdn'),
+        __('Open two photos in a private browser window. An already compact file may show little or no saving.', 'thinkio-labs-edge-relay-cdn'),
+        [], __('Default: Off.', 'thinkio-labs-edge-relay-cdn'), 'er-js_min', false, '',
+    ],
+    'field-js_tighter' => [
+        __('Enhanced JavaScript minification', 'thinkio-labs-edge-relay-cdn'),
+        __('Enhanced minification also removes some unnecessary spaces from the code. It works with Minify JavaScript files and applies to the files you selected.', 'thinkio-labs-edge-relay-cdn'),
+        __('If the gallery still works after ordinary minification, try Enhanced on that same file before including more scripts.', 'thinkio-labs-edge-relay-cdn'),
+        __('Test both the next-photo button and the keyboard arrows. If either stops working, switch Enhanced off and test again.', 'thinkio-labs-edge-relay-cdn'),
+        [], __('Default: Off.', 'thinkio-labs-edge-relay-cdn'), 'er-js_tighter', false, '',
+    ],
+    'field-js_head' => [
+        __('Combine eligible head scripts', 'thinkio-labs-edge-relay-cdn'),
+        __('The head is the part of a page that gives the browser instructions before the visible content. Edge Relay can send neighboring, compatible script files from this part together, reducing the number of requests.', 'thinkio-labs-edge-relay-cdn'),
+        __('A theme loads two small local files for a menu at the top of every page. Try combining them on a page where you can test every menu item.', 'thinkio-labs-edge-relay-cdn'),
+        __('Reload and immediately open a submenu. Files separated by another element, or with different loading requirements, may still arrive separately.', 'thinkio-labs-edge-relay-cdn'),
+        [], __('Default: Off.', 'thinkio-labs-edge-relay-cdn'), 'er-js_head', false, '',
+    ],
+    'field-js_foot' => [
+        __('Combine eligible body scripts', 'thinkio-labs-edge-relay-cdn'),
+        __('Some themes put scripts later in the page, alongside or below the visible content. This option groups compatible neighboring files there into one download.', 'thinkio-labs-edge-relay-cdn'),
+        __('A footer gallery uses two small local files. Try combining the body scripts and open a gallery image near the bottom of the page.', 'thinkio-labs-edge-relay-cdn'),
+        __('Try the first click after a fresh load. If it fails, turn off this option or exclude the affected file.', 'thinkio-labs-edge-relay-cdn'),
+        [], __('Default: Off.', 'thinkio-labs-edge-relay-cdn'), 'er-js_foot', false, '',
+    ],
+    'field-js_all' => [
+        __('Optimize all scripts', 'thinkio-labs-edge-relay-cdn'),
+        __('Choose which local files Edge Relay may minify or combine. Choosing all scripts makes every compatible file a candidate for the file optimizations you enable.', 'thinkio-labs-edge-relay-cdn'),
+        __('On a shop, start with Optimize individual scripts only and pick the gallery file. You can try Optimize all scripts after testing your menu, cart and checkout.', 'thinkio-labs-edge-relay-cdn'),
+        __('Exclusions still take priority. Switching back to individual scripts lets you use the file list you saved.', 'thinkio-labs-edge-relay-cdn'),
+        [], __('Default: Optimize all scripts.', 'thinkio-labs-edge-relay-cdn'), 'er-js_all', false, '',
+    ],
+    'field-js_allow' => [
+        __('Selected scripts', 'thinkio-labs-edge-relay-cdn'),
+        __('Use this list to work on specific files. A path is the part of a file address after the site name. Find files can fill it in for you.', 'thinkio-labs-edge-relay-cdn'),
+        __('In Find files, scan a page with your gallery and select its script. A path might look like /wp-content/themes/sample/js/gallery.js. Use the path from your own site.', 'thinkio-labs-edge-relay-cdn'),
+        __('Choose Optimize individual scripts only and enable the file optimization you want. Adding a path alone does not change the page.', 'thinkio-labs-edge-relay-cdn'),
+        [], __('Default: Empty.', 'thinkio-labs-edge-relay-cdn'), 'er-js_allow', false, '',
+    ],
+    'field-js_skip' => [
+        __('Script exclusions', 'thinkio-labs-edge-relay-cdn'),
+        __('Put a file here to leave it out of script file optimizations. This is useful when one feature breaks and the rest of the page works.', 'thinkio-labs-edge-relay-cdn'),
+        __('If a booking calendar stops opening, use Find files to identify its file and add its path to Script exclusions, one path per line.', 'thinkio-labs-edge-relay-cdn'),
+        __('Save, clear the affected page copy and try picking a date as a visitor. You can keep the other working optimizations.', 'thinkio-labs-edge-relay-cdn'),
+        [], __('Default: Empty.', 'thinkio-labs-edge-relay-cdn'), 'er-js_skip', false, '',
+    ],
+    'script-execution' => [
+        __('Script execution', 'thinkio-labs-edge-relay-cdn'),
+        __('These settings change when code runs. Defer lets the browser read the page first. Delay waits until the visitor does something. Minifying changes the amount of code sent without intentionally changing its start time.', 'thinkio-labs-edge-relay-cdn'),
+        __('A photo gallery halfway down an article can often wait until the page is read. An optional chat widget may be able to wait until someone scrolls. A booking button at the top needs to work on the first tap.', 'thinkio-labs-edge-relay-cdn'),
+        __('Change one rule at a time. Open the page in a fresh private window, pause without touching it, then try the feature as your first action.', 'thinkio-labs-edge-relay-cdn'),
+        [], '', '', true, '',
+    ],
+    'field-inline_js' => [
+        __('Minify embedded JavaScript', 'thinkio-labs-edge-relay-cdn'),
+        __('Embedded JavaScript runs inside <script> tags on the page. This setting trims unnecessary spaces, ordinary comments and matching WordPress sourceURL labels in compatible scripts. Event handlers in HTML attributes keep their original code.', 'thinkio-labs-edge-relay-cdn'),
+        __('If a page contains a gallery setup block with several comments, try this switch and reload the gallery signed out. You do not need to enter an ID.', 'thinkio-labs-edge-relay-cdn'),
+        __('The slideshow should start at the same time and look the same. Savings can be small. If your site checks an exact fingerprint of inline code before running it, changing the text can stop it running. Switch this off if the gallery stops starting.', 'thinkio-labs-edge-relay-cdn'),
+        [__('embedded code', 'thinkio-labs-edge-relay-cdn'), __('inline JavaScript', 'thinkio-labs-edge-relay-cdn'), __('make code inside the page smaller', 'thinkio-labs-edge-relay-cdn')], __('Default: Off.', 'thinkio-labs-edge-relay-cdn'), 'er-inline_js', false, '',
+    ],
+    'field-delay_mouse' => [
+        __('Start delayed scripts on mouse movement', 'thinkio-labs-edge-relay-cdn'),
+        __('By default a press, tap, scroll or key press starts the scripts you chose to delay. This option also treats moving the mouse as that first action. It starts all waiting scripts, even if the pointer is nowhere near their widgets.', 'thinkio-labs-edge-relay-cdn'),
+        __('Use it when an optional chat button should appear for a desktop visitor who reads without clicking. Leave it off if you want the page to stay quiet until a more deliberate action.', 'thinkio-labs-edge-relay-cdn'),
+        __('Open a fresh page and move only the mouse. Then try a fresh visit on a phone and scroll. This setting has an effect only when at least one script is delayed.', 'thinkio-labs-edge-relay-cdn'),
+        [__('move the pointer', 'thinkio-labs-edge-relay-cdn'), __('chat on mouse movement', 'thinkio-labs-edge-relay-cdn')], __('Default: Off.', 'thinkio-labs-edge-relay-cdn'), 'er-delay_mouse', false, '',
+    ],
+    'field-inline_delay' => [
+        __('Delay inline scripts by ID', 'thinkio-labs-edge-relay-cdn'),
+        __('An inline script is a set of instructions inside the page itself. Its ID is a name the theme or plugin assigned to that particular script. Entering the ID here tells Edge Relay to hold that block until a visitor presses, taps, scrolls or uses the keyboard.', 'thinkio-labs-edge-relay-cdn'),
+        __('Open View Page Source and look for the script that starts an optional gallery. If its opening tag reads <script id="site-gallery-init">, enter site-gallery-init on one line, without the # sign or quotation marks. Use the actual ID on your page. An asterisk in gallery-* matches several names, so try one exact ID first.', 'thinkio-labs-edge-relay-cdn'),
+        __('Reload without touching the page, then scroll and try the gallery. If the first tap only starts the code and a second tap is needed to open a photo, remove the ID and save. If you cannot identify the block, leave this list empty. Blocks without IDs, and certain protected scripts such as those used for consent, are skipped.', 'thinkio-labs-edge-relay-cdn'),
+        [__('inline script ID', 'thinkio-labs-edge-relay-cdn'), __('code inside the page', 'thinkio-labs-edge-relay-cdn'), __('delay gallery setup', 'thinkio-labs-edge-relay-cdn')], __('Default: Empty.', 'thinkio-labs-edge-relay-cdn'), 'er-inline_delay', false, '',
+    ],
+    'field-defer' => [
+        __('Defer matching external scripts', 'thinkio-labs-edge-relay-cdn'),
+        __('An external script is JavaScript loaded from a separate file. The file can belong to your own theme. Defer lets the browser download that file while it reads the page, then run it after it finishes reading the HTML. The visitor does not have to click.', 'thinkio-labs-edge-relay-cdn'),
+        __('If your theme loads a gallery file near the top of an article, enter its actual path, such as /wp-content/themes/sample/js/gallery.js, on one line. Use Find files if you need the path.', 'thinkio-labs-edge-relay-cdn'),
+        __('Open the article, wait without interacting, then open the first photo. If another piece of code tried to start the gallery before its file was ready, the gallery may stop responding. Remove that path to return to the earlier timing.', 'thinkio-labs-edge-relay-cdn'),
+        [__('wait until the page is ready', 'thinkio-labs-edge-relay-cdn'), __('run a separate JavaScript file later', 'thinkio-labs-edge-relay-cdn')], __('Default: Empty.', 'thinkio-labs-edge-relay-cdn'), 'er-defer', false, '',
+    ],
+    'field-delay' => [
+        __('Delay matching scripts until interaction', 'thinkio-labs-edge-relay-cdn'),
+        __('Delay holds back a matching script file until the visitor presses, taps, scrolls or uses the keyboard. That can reduce the work the browser does when the page first opens. The feature supplied by that file also starts later.', 'thinkio-labs-edge-relay-cdn'),
+        __('For an optional chat widget below an article, enter its actual file path, for example /wp-content/plugins/chat/widget.js. Leave the menu, consent prompt and booking controls available when the page opens.', 'thinkio-labs-edge-relay-cdn'),
+        __('Try a fresh visit without touching the page, then scroll. Chat should become usable. If the first action on an important button is missed, remove its file from Delay. If a path matches both Delay and Defer, Delay wins.', 'thinkio-labs-edge-relay-cdn'),
+        [__('wait for a click', 'thinkio-labs-edge-relay-cdn'), __('chat after scrolling', 'thinkio-labs-edge-relay-cdn'), __('first tap', 'thinkio-labs-edge-relay-cdn')], __('Default: Empty.', 'thinkio-labs-edge-relay-cdn'), 'er-delay', false, '',
+    ],
+    'speed-summary' => [
+        __('Speed summary', 'thinkio-labs-edge-relay-cdn'),
+        __('This panel shows the speed settings you saved. To see a particular change, visit a page that actually uses the file or feature you selected.', 'thinkio-labs-edge-relay-cdn'),
+        __('If you changed the gallery script, test a gallery page. A homepage without that script will look the same.', 'thinkio-labs-edge-relay-cdn'),
+        __('Clear the saved copy of the affected page and test signed out before making a second change.', 'thinkio-labs-edge-relay-cdn'),
+        [], '', '', false, '',
+    ],
+];

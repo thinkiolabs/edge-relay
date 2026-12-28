@@ -1,0 +1,100 @@
+/* Edge Relay dashboard. Scoped to the plugin overview. */
+.er-workspace .er-dashboard-links {
+    display:flex; align-items:stretch; gap:9px; min-width:0; max-width:100%; margin-inline-start:auto;
+}
+.er-dashboard-links a {
+    display:inline-flex; justify-content:center; align-items:center; gap:7px;
+    min-width:0; min-height:38px; padding:7px 13px; box-sizing:border-box;
+    border:1px solid transparent; border-radius:8px; text-decoration:none; text-align:center;
+    font-size:13px; line-height:1.35; font-weight:650; overflow-wrap:anywhere;
+}
+.er-dashboard-links .er-review-link {color:#593700; background:#fff1c5; border-color:#e7ba52}
+.er-dashboard-links .er-review-link svg {flex:none; color:#ab6300}
+.er-dashboard-links .er-review-link:is(:hover,:focus-visible) {background:#ffe59a; border-color:#bc820e; color:#402500}
+.er-dashboard-links .er-buy-link {color:#fff; background:#152e52; border-color:#152e52}
+.er-dashboard-links .er-buy-link [aria-hidden] {font-size:16px; line-height:1}
+.er-dashboard-links .er-buy-link:is(:hover,:focus-visible) {color:#fff; background:#104eae; border-color:#104eae}
+.er-workspace .er-dashboard-links a:focus-visible {outline:2px solid var(--er-accent); outline-offset:2px; box-shadow:none}
+@media (max-width:700px) {
+    .er-workspace[data-area="general"] .er-mast {display:grid; grid-template-columns:auto minmax(0,1fr)}
+    .er-workspace[data-area="general"] .er-mode {grid-column:1/-1; width:auto}
+    .er-workspace[data-area="general"] .er-mode button {flex:1; min-width:0}
+    .er-dashboard-links a {min-height:44px; padding:6px 10px; gap:6px}
+}
+@media (max-width:530px) {
+    .er-workspace.er-edition-free .er-dashboard-links {grid-column:1/-1; grid-row:2; margin-inline-start:0}
+    .er-edition-free .er-dashboard-links a {flex:1 1 auto}
+    .er-workspace.er-edition-free[data-area="general"] .er-mode {grid-row:1; grid-column:2; justify-self:end; max-width:100%; box-sizing:border-box}
+    .er-workspace.er-edition-free[data-area="general"] .er-mode button {flex:0 1 auto; padding-inline:8px; overflow-wrap:anywhere}
+}
+@media (max-width:379px) {
+    .er-workspace[data-area="general"] .er-identity {gap:5px; font-size:15px}
+    .er-workspace[data-area="general"] .er-identity img {width:32px; height:32px}
+    .er-workspace[data-area="general"] .er-plan {padding-inline:6px}
+    .er-workspace.er-edition-free[data-area="general"] .er-mode button {font-size:12px; padding-inline:5px}
+    .er-dashboard-links a {font-size:12px; padding-inline:7px}
+}
+.er-workspace .er-general { min-width:0; color:#172942; --dash-border:#dce4ee; --dash-blue:#145aca; }
+.er-general :is(.erd-grid,.erd-tile,.erd-tools,.erd-dialog,.erd-body,.erd-nav,.erd-toolbar) {box-sizing:border-box; min-width:0; overflow-wrap:anywhere}
+.er-general :is(.erd-toolbar,.erd-top,.erd-row,.erd-foot,.erd-field,.erd-links,.erd-count-end,.erd-tile h3) {display:flex; align-items:center; gap:9px; justify-content:space-between; min-width:0}
+.er-general :is(.erd-toolbar,.erd-links,.erd-foot,.erd-count-end,.erd-top) {flex-wrap:wrap}
+.er-general .erd-links {justify-content:flex-start}
+.er-general .erd-toolbar {color:#52647c;font-size:13px}
+.er-general .erd-toolbar .erd-links>.erd-pop>summary {padding:7px 11px;border:1px solid #c4d4e8;border-radius:8px;background:#fff}
+.er-general .erd-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.er-general #er-site-status,.er-general .erd-tools h2 {font-size:17px;font-weight:650;letter-spacing:-.25px;margin:0 0 13px;line-height:1.35}
+.er-general .erd-tile,.er-general .erd-tools {background:#fff;border:1px solid var(--dash-border);border-radius:14px;box-shadow:0 2px 4px #16294404;padding:18px 19px 13px}
+.er-general .erd-tile {display:flex;flex-direction:column}
+.er-general .erd-tile h3 {font-size:15px;font-weight:650;letter-spacing:-.2px;line-height:1.35;margin:0;color:#172942;justify-content:flex-start}
+.er-general .erd-top {margin-bottom:10px}
+.er-general .erd-top .dashicons {box-sizing:border-box;display:grid;place-items:center;background:#edf4ff;color:#145aca;border-radius:9px;width:34px;height:34px;font-size:19px;flex:none}
+.er-general .dashicons.dashicons-shield {color:#7047b0;background:#f1eefe}
+.er-general .dashicons.dashicons-editor-code {color:#087056;background:#e5f6ed}
+.er-general .erd-list {flex:1;margin-bottom:10px}
+.er-general .erd-row {padding:8px 0;color:#43556d;font-size:13px;line-height:1.5}
+.er-general .erd-row+.erd-row {border-top:1px solid #edf1f6}
+.er-general .erd-row strong {color:#172942;font-weight:600;font-variant-numeric:tabular-nums;text-align:end;max-width:57%;min-width:0}
+.er-general .erd-row small {display:block;font-size:11px;color:#5d718c;line-height:1.4;letter-spacing:.05px}
+.er-general .erd-pill {background:#eef2f7;color:#4c6079;font-size:11.5px;line-height:1.4;font-weight:600;border-radius:22px;padding:3px 9px;display:inline-block}
+.er-general .erd-on {background:#e5f6ed;color:#086a4f}
+.er-general .erd-foot {border-top:1px solid var(--dash-border);padding-top:9px}
+.er-general :is(.erd-foot,.erd-tools,.erd-body) a:not(.button),.er-general .erd-pop>summary {font-size:13px;font-weight:600;line-height:1.5;color:#1058b8;text-decoration:none;cursor:pointer;list-style:none;padding-block:4px}
+.er-general .erd-pop>summary::-webkit-details-marker {display:none}
+.er-general .erd-foot>*+a:not(.button) {color:#456180}
+.er-general .erd-pop {margin:0;padding:0;border:0;background:none;min-width:0}
+.er-general .erd-pop[open]:not(:has(dialog)) {flex-basis:100%;width:100%}
+.er-general :is(.erd-foot,.erd-tools,.erd-body) a:not(.button):hover,.er-general .erd-pop>summary:hover {text-decoration:underline;text-underline-offset:3px}
+.er-general .erd-count-end {padding-top:5px;color:#536883;font-size:12px}
+.er-general .erd-count-end summary {font-size:12px}
+.er-general .erd-tools {padding-bottom:18px}
+.er-general .erd-tools form {margin:0}
+.er-general .erd-tools .button {font-size:12px}
+.er-general .erd-dialog {position:fixed;inset:0;margin:auto;padding:0;width:min(555px,94vw);max-height:86vh;border:1px solid #dbe6f4;border-radius:15px;background:#fff;color:#172942;box-shadow:0 24px 100px #05234936;font-size:13px}
+.er-general .erd-dialog::backdrop {background:#07193475}
+.er-general .erd-dialog .erd-body {padding:22px 23px}
+.er-general .erd-body>h3:first-child {display:block;color:#172942;font-size:17px;line-height:1.4;margin:0 0 16px;padding-inline-end:26px}
+.er-general .erd-body .erd-row {padding:10px 0}
+.er-general .erd-body .erd-field {padding:11px 0;border-bottom:1px solid #edf1f6;font-weight:600}
+.er-general .erd-body :is(input[type=checkbox],select) {margin:0}
+.er-general .erd-body .erd-links {margin:10px 0 16px;gap:8px 16px}
+.er-general .erd-body p {font-weight:400;color:#495f79;font-size:13px;line-height:1.6}
+.er-general .erd-body .button-primary {margin-top:10px}
+.er-general .erd-dialog .erd-close {position:absolute;inset-block-start:14px;inset-inline-end:14px;display:grid;place-items:center;width:35px;height:35px;background:#f4f7fb;border:0;border-radius:8px;cursor:pointer;color:#43556d;font-size:21px;line-height:1}
+.er-general .erd-nav {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px}
+.er-general .erd-nav a:not(.button) {padding:10px 12px;background:#f4f8ff;border-radius:8px}
+.er-general :is(.erd-close,.erd-pop>summary):focus-visible {outline:2px solid #145aca;outline-offset:2px}
+.er-general .erd-body .er-card {box-shadow:none;border:0;padding:0}
+.er-general .erd-body .er-cardhead {display:none}
+.er-general .erd-check [hidden] {display:none!important}
+@media(max-width:1180px){.er-general .erd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.er-general .erd-grid{grid-template-columns:1fr;gap:12px}.er-general .erd-tile,.er-general .erd-tools{padding:15px}.er-general .erd-toolbar>.erd-links{gap:6px}.er-general .erd-dialog .erd-body{padding:18px 15px}.er-general .erd-body .erd-field{flex-wrap:wrap}.er-general .erd-foot a,.er-general .erd-pop>summary{padding-block:8px}.er-general .erd-dialog .erd-close{inset-block-start:10px;inset-inline-end:8px}}
+
+.er-workspace .er-general :is(.erd-links,.ersp-buttons,.erd-body,.er-stat-preview) a.button {display:inline-flex;align-items:center;justify-content:center;height:auto;min-height:36px;padding:7px 12px;margin:0;line-height:1.45;border-radius:8px;text-decoration:none;box-sizing:border-box}
+.er-workspace .er-general .erd-links {justify-content:flex-start;gap:8px}
+.er-workspace .er-general .erd-toolbar .erd-links>.erd-pop>summary {min-height:36px;box-sizing:border-box}
+.er-workspace .er-general .ersp-short form .button-link {margin:0;padding:5px 0;line-height:1.45;background:none;box-shadow:none;border:none;cursor:pointer}
+.er-workspace .er-general .erd-list>.erd-row small {display:inline-block;margin-inline-start:6px}
+.er-workspace .er-general .erd-toolbar {margin-top:-10px}
+.er-workspace .er-general .erd-links form {margin:0}
+@media(max-width:1260px){.er-workspace .er-general .erd-list>.erd-row small{display:block;margin-inline-start:0}}
+@media(max-width:720px){.er-workspace .er-general .erd-links a.button{font-size:12px;padding:7px 9px}.er-workspace .er-general .erd-toolbar .erd-links>.erd-pop>summary{font-size:12px;padding-inline:9px}.er-workspace .er-general .erd-toolbar>span{display:none}.er-workspace .er-general .erd-toolbar{margin-top:0}}
